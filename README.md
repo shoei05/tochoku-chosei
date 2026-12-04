@@ -43,15 +43,20 @@ claude   # または codex
 
 日付の一覧を受け取ったら調整さんで希望を集め、ダウンロードした CSV をフォルダに置いて、ファイル名を伝えます。「Dさんは2回までにして」「土日は1人2回まで」のような要望も、そのまま頼めます。
 
-### ChatGPT など、チャットの中で Python を実行できる AI で使う
+### ChatGPT のプロジェクトで使う
 
-次の3つを添付し、`instructions.md` の中身を指示として貼り付けます。ChatGPT ではプロジェクトの指示とファイルに入れておくと、毎月同じ設定で使えます。
+1. ChatGPT でプロジェクトを作る
+2. プロジェクトの設定（Project settings）の指示（Instructions）に、`instructions.md` の中身を貼り付けて保存する
+3. プロジェクトのファイル（Sources）に、次の3つをアップロードする
+   - `make_dates.py`
+   - `solve_shift.py`
+   - `PuLP-2.8.0.tar.gz`（[PyPI の PuLP 2.8.0 のページ](https://pypi.org/project/PuLP/2.8.0/#files) からダウンロード）
+4. プロジェクトのチャットで「2027年1月の当直表を作りたい」と頼む
+5. 調整さんからダウンロードした CSV を添付して送る
 
-- `make_dates.py`
-- `solve_shift.py`
-- `PuLP-2.8.0.tar.gz`（[PyPI の PuLP 2.8.0 のページ](https://pypi.org/project/PuLP/2.8.0/#files) からダウンロード）
+ChatGPT が Python を実行する環境には PuLP が入っていないので、ファイルで渡します。2026年12月4日に、添付した `PuLP-2.8.0.tar.gz` からインストールして当直表ができることを確かめました。
 
-ChatGPT が Python を実行する環境はインターネットにつながっていないので、PuLP をファイルで渡します。
+チャットの中で Python を実行できるほかの AI でも、同じ3つのファイルを添付し、`instructions.md` の中身を指示として貼り付ければ使えます。
 
 ### 自分のパソコンで実行する
 
